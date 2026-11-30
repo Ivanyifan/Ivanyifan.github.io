@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Yifan Li: backend software engineer. Projects, experience and research.">
+<meta name="description" content="Yifan Li: backend software engineer. Projects, experience, research and writing.">
 <title>Yifan Li</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -96,6 +96,8 @@ h3 { font-size: 21px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01
 
 /* Usher feature */
 .feature { display: grid; gap: 22px; }
+.feature.second { padding-top: 34px; border-top: 1px solid var(--rule); }
+.feature.second .feature-head h3 { font-size: clamp(24px, 3.6vw, 30px); }
 .feature-head { display: grid; gap: 8px; }
 .feature-head h3 { font-size: clamp(28px, 4.4vw, 38px); }
 .tagline { font-size: 18px; max-width: 62ch; }
@@ -123,7 +125,13 @@ td.n { font-family: var(--mono); color: var(--muted); width: 2.5em; font-variant
 
 /* writing */
 .posts { display: grid; gap: 12px; }
-.post-empty { border: 1px dashed var(--rule); border-radius: 6px; padding: 18px; color: var(--muted); font-size: 15px; }
+.post { display: grid; gap: 16px; }
+.post-img { display: block; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; max-width: 100%; }
+.post-img img { display: block; width: 100%; height: auto; }
+.post-text { display: grid; gap: 10px; min-width: 0; }
+.post-text h3 a { color: var(--ink); text-decoration: none; }
+.post-text h3 a:hover { color: var(--accent); text-decoration: underline; }
+.post-text p { max-width: 66ch; }
 
 .skills { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 8px 28px; font-size: 15px; margin: 0; }
 .skills dt { font-family: var(--mono); font-size: 13px; color: var(--muted); padding-top: 2px; }
@@ -155,7 +163,7 @@ footer { font-family: var(--mono); font-size: 12.5px; color: var(--muted); borde
   </header>
 
   <section aria-labelledby="h-project">
-    <h2 id="h-project">Project</h2>
+    <h2 id="h-project">Projects</h2>
     <div class="feature">
       <div class="feature-head">
         <div class="stack">Python · Chrome MV3 extension · Claude API · SQLite · 2025–present</div>
@@ -199,6 +207,23 @@ footer { font-family: var(--mono); font-size: 12.5px; color: var(--muted); borde
         <a href="https://github.com/Ivanyifan/usher">Repository</a>
         <a href="https://github.com/Ivanyifan/usher/blob/main/docs/design-notes.md">Design notes</a>
         <a href="https://github.com/Ivanyifan/usher/blob/main/submit-guard/README.md#known-gaps">Known gaps</a>
+      </div>
+    </div>
+
+    <div class="feature second">
+      <div class="feature-head">
+        <div class="stack">Python · asyncio · no dependencies</div>
+        <h3>trading-reliability-bench</h3>
+        <p class="tagline">A benchmark for trading code under exchange failures, built from real production incidents and scored in money instead of unit tests.</p>
+      </div>
+      <ul>
+        <li>A seeded exchange simulator in one file: requests stall and block everything queued behind them on the same connection, fills race cancels, "order not found" comes back for filled orders, and maintenance returns HTTP 500s.</li>
+        <li>Each task replays its incident on a schedule and ships a starter file, a plain prompt and a hinted prompt, so the gap between the two shows whether a coding agent anticipates failures or only handles the ones it is told about.</li>
+        <li>Scores how often a bot is picked off and what it cost, how long it sits over its position limit, and whether it recovers on its own. Naive and reference bots are included as baselines; 2 of 15 planned tasks run today.</li>
+      </ul>
+      <div class="links">
+        <a href="https://github.com/Ivanyifan/trading-reliability-bench">Repository</a>
+        <a href="https://ivanyifan.github.io/trading-reliability-bench/">First results (post below)</a>
       </div>
     </div>
   </section>
@@ -258,7 +283,18 @@ footer { font-family: var(--mono); font-size: 12.5px; color: var(--muted); borde
   <section aria-labelledby="h-writing">
     <h2 id="h-writing">Writing</h2>
     <div class="posts">
-      <p class="post-empty">The first post is on its way.</p>
+      <article class="post">
+        <a class="post-img" href="https://ivanyifan.github.io/trading-reliability-bench/"><img src="trb-header.svg" width="1600" height="640" alt="One simulator episode: a cancel request stalls, the price jumps, and the stale ask is picked off"></a>
+        <div class="post-text">
+          <div class="stack">Nov 30, 2026 · trading-reliability-bench · Python</div>
+          <h3><a href="https://ivanyifan.github.io/trading-reliability-bench/">Coding agents write trading code that works in demos and loses money in production</a></h3>
+          <p>I built a seeded exchange simulator that stalls requests, lets fills race cancels and answers "order not found" for filled orders, then asked four Claude models to write a market maker's cancel/replace loop, 5 runs each. With a plain feature request, their median runs were picked off 27 to 55 times; a naive one-connection bot was picked off 35. Adding one paragraph about how the exchange misbehaves cut the medians to 0 to 2.</p>
+          <div class="links">
+            <a href="https://ivanyifan.github.io/trading-reliability-bench/">Read the post</a>
+            <a href="https://github.com/Ivanyifan/trading-reliability-bench">Code and results</a>
+          </div>
+        </div>
+      </article>
     </div>
   </section>
 
