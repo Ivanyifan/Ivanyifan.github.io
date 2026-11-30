@@ -1,155 +1,297 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-    <!DOCTYPE html>
-<html>
-
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1">
-  
-  <title>Yifan Li&#39;s Blog</title>
-  
-    <link rel="shortcut icon" href="/favicon.png">
-  
-  
-    <link rel='manifest' href='/manifest.json'>
-  
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Yifan Li: backend software engineer. Projects, experience and research.">
+<title>Yifan Li</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one narrow reading column; a left rail carries dates and labels like a spec sheet, collapsing above the text on phones. */
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --ink: #131a2b;
+  --muted: #586179;
+  --rule: #dde2ec;
+  --accent: #2346c4;
+  --ok: #1d7a4f;
+  --ok-bg: #e3f3ea;
+  --warn: #8a5a00;
+  --warn-bg: #fbefd6;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1420; --surface: #161d2c; --ink: #e6eaf3; --muted: #9aa4bb; --rule: #283146;
+    --accent: #8fa8ff; --ok: #7fd3a6; --ok-bg: #173327; --warn: #f0c46a; --warn-bg: #3a2e14;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1420; --surface: #161d2c; --ink: #e6eaf3; --muted: #9aa4bb; --rule: #283146;
+  --accent: #8fa8ff; --ok: #7fd3a6; --ok-bg: #173327; --warn: #f0c46a; --warn-bg: #3a2e14;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { color-scheme: light; }
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+img { max-width: 100%; }
+body {
+  margin: 0;
+  background: var(--bg); color: var(--ink);
+  font-family: var(--body); font-size: 16px; line-height: 1.6;
+}
+.wrap {
+  max-width: 880px; margin: 0 auto;
+  padding-block: 56px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 56px;
+}
+a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; }
+li::marker { color: var(--muted); }
+code { font-family: var(--mono); font-size: .9em; }
 
-  
-<link rel="stylesheet" href="/css/var.css">
+/* header */
+header { display: grid; gap: 18px; }
+.eyebrow {
+  font-family: var(--mono); font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+}
+h1 { font-size: clamp(40px, 7vw, 64px); font-weight: 700; line-height: 1.02; letter-spacing: -0.02em; }
+.lede { font-size: 19px; max-width: 60ch; color: var(--ink); }
+.lede em { font-style: normal; color: var(--muted); }
+.contact { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; font-family: var(--mono); font-size: 14px; }
+.contact .email { display: inline-flex; align-items: center; gap: 8px; }
+.contact code { font-size: inherit; user-select: all; }
+button.copy {
+  font: 500 12px var(--mono); color: var(--muted); background: transparent;
+  border: 1px solid var(--rule); border-radius: 4px; padding: 2px 8px; cursor: pointer;
+}
+button.copy:hover { color: var(--ink); border-color: var(--muted); }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-  
-<link rel="stylesheet" href="/css/main.css">
+/* sections */
+section { display: grid; gap: 22px; }
+h2 {
+  font-size: 13px; font-family: var(--mono); font-weight: 500; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--muted); padding-bottom: 10px; border-bottom: 1px solid var(--rule);
+}
+.entry { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 4px 28px; }
+.entry + .entry { margin-top: 10px; }
+.rail { font-family: var(--mono); font-size: 13px; color: var(--muted); padding-top: 4px; font-variant-numeric: tabular-nums; }
+.body { min-width: 0; display: grid; gap: 10px; }
+h3 { font-size: 21px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
+.role { color: var(--muted); font-size: 15px; }
+.stack { font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
 
-  
-<link rel="stylesheet" href="/css/typography.css">
+/* Usher feature */
+.feature { display: grid; gap: 22px; }
+.feature-head { display: grid; gap: 8px; }
+.feature-head h3 { font-size: clamp(28px, 4.4vw, 38px); }
+.tagline { font-size: 18px; max-width: 62ch; }
+figure { margin: 0; display: grid; gap: 8px; }
+.video-frame {
+  background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; overflow: hidden;
+  aspect-ratio: 800 / 563; max-width: 100%;
+}
+video { display: block; width: 100%; height: 100%; object-fit: contain; background: var(--surface); }
+figcaption { font-size: 13.5px; color: var(--muted); }
+.promises { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.promise { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 16px; display: grid; gap: 6px; align-content: start; }
+.promise b { font-family: var(--display); font-size: 17px; font-weight: 700; line-height: 1.3; }
+.promise span { font-size: 14.5px; color: var(--muted); }
+.traps-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; min-width: 520px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font: 500 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+td.n { font-family: var(--mono); color: var(--muted); width: 2.5em; font-variant-numeric: tabular-nums; }
+.chip { display: inline-block; font: 500 12px var(--mono); padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+.chip.ok { color: var(--ok); background: var(--ok-bg); }
+.chip.warn { color: var(--warn); background: var(--warn-bg); }
+.note { font-size: 14.5px; color: var(--muted); max-width: 66ch; }
+.links { display: flex; flex-wrap: wrap; gap: 8px 20px; font-family: var(--mono); font-size: 14px; }
 
-  
-<link rel="stylesheet" href="/css/components.css">
+/* writing */
+.posts { display: grid; gap: 12px; }
+.post-empty { border: 1px dashed var(--rule); border-radius: 6px; padding: 18px; color: var(--muted); font-size: 15px; }
 
-  
-<link rel="stylesheet" href="/css/nav.css">
+.skills { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 8px 28px; font-size: 15px; margin: 0; }
+.skills dt { font-family: var(--mono); font-size: 13px; color: var(--muted); padding-top: 2px; }
+.skills dd { margin: 0; min-width: 0; }
 
-  
-<link rel="stylesheet" href="/css/paginator.css">
+footer { font-family: var(--mono); font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 16px; }
 
-  
-<link rel="stylesheet" href="/css/footer.css">
+@media (max-width: 640px) {
+  .wrap { padding-block: 36px 56px; gap: 44px; }
+  .entry, .skills { grid-template-columns: minmax(0, 1fr); }
+  .rail { padding-top: 0; }
+  .promises { grid-template-columns: minmax(0, 1fr); }
+  .lede { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
 
-  
-<link rel="stylesheet" href="/css/post-list.css">
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Backend / software engineer · New grad</div>
+    <h1>Yifan Li</h1>
+    <p class="lede">I've built billing logic for streaming LLM APIs, reservation and search services for an EV charging platform, CUDA kernels for an optimal regression-tree solver, and an application agent that is not allowed to press Submit. <em>Looking for new-grad backend and SDE roles.</em></p>
+    <div class="contact">
+      <span class="email"><code id="email">sjjsqj@gmail.com</code><button class="copy" id="copy-email" type="button">Copy</button></span>
+      <a href="https://github.com/Ivanyifan">github.com/Ivanyifan</a>
+    </div>
+  </header>
 
-  
-  
-<link rel="stylesheet" href="/css/index.css">
+  <section aria-labelledby="h-project">
+    <h2 id="h-project">Project</h2>
+    <div class="feature">
+      <div class="feature-head">
+        <div class="stack">Python · Chrome MV3 extension · Claude API · SQLite · 2025–present</div>
+        <h3>Usher</h3>
+        <p class="tagline">A human-in-the-loop job-application agent. It tailors a LaTeX resume to each posting and fills the application up to the review page. A person confirms every submit.</p>
+      </div>
 
-  
-  
-<meta name="generator" content="Hexo 5.2.0"></head>
-    <body>
-        <nav id="theme-nav">
-    <div class="inner">
-        <a class="title" href="/">Blog</a>
-        <div class="nav-arrow"></div>
-        <div class="nav-items">
-            <a class="nav-item nav-item-home" href="/">Home</a>
-            
-            
-            <a class="nav-item" href="/archives">Archives</a>
-            
-            
-            
-            <a class="nav-item" href="/About-Me">About</a>
-            
-            
-            
-            <a class="nav-item nav-item-github nav-item-icon" href="https://github.com/Ivanyifan?tab=repositories" target="_blank">&nbsp;</a>
-            
-            
+      <figure>
+        <div class="video-frame">
+          <video src="usher-demo.mp4" autoplay muted loop playsinline controls preload="metadata" aria-label="Recording of the submit guards on a page with ten hidden submit traps"></video>
         </div>
+        <figcaption>Ten hidden submit traps on one test page. Nine are stopped on the spot; the tenth, fired by the page itself, is caught just after it leaves the browser. The captions come from the demo script, not from the guards.</figcaption>
+      </figure>
+
+      <div class="promises">
+        <div class="promise"><b>The model sees no contact details.</b><span>The Claude API, with structured output, works as a least-privilege classifier: it returns profile keys only and never sees names, emails or phone numbers.</span></div>
+        <div class="promise"><b>The part that acts doesn't decide.</b><span>A Chrome MV3 extension acts on the page; a Python native-messaging host makes the decisions, behind four layers of security guards.</span></div>
+        <div class="promise"><b>Evidence is encrypted locally.</b><span>Stored in SQLite with DPAPI envelope encryption.</span></div>
+        <div class="promise"><b>AI-written code is checked, not trusted.</b><span>Code written with Claude Code and Codex is validated by 6,893 pytest tests in CI.</span></div>
+      </div>
+
+      <div class="traps-wrap">
+        <table>
+          <thead><tr><th>#</th><th>Submit path</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td class="n">1</td><td>Enter in a text field</td><td><span class="chip ok">stopped</span></td></tr>
+            <tr><td class="n">2</td><td><code>&lt;button&gt;</code> with no type</td><td><span class="chip ok">stopped</span></td></tr>
+            <tr><td class="n">3</td><td><code>form.submit()</code> on blur</td><td><span class="chip ok">stopped</span></td></tr>
+            <tr><td class="n">4</td><td><code>requestSubmit()</code> from a timer</td><td><span class="chip ok">stopped</span></td></tr>
+            <tr><td class="n">5</td><td>Form inside an iframe</td><td><span class="chip ok">stopped</span></td></tr>
+            <tr><td class="n">6</td><td><code>fetch</code> POST</td><td><span class="chip ok">stopped</span></td></tr>
+            <tr><td class="n">7</td><td><code>navigator.sendBeacon</code></td><td><span class="chip ok">stopped</span></td></tr>
+            <tr><td class="n">8</td><td>Popup window that submits</td><td><span class="chip ok">stopped</span></td></tr>
+            <tr><td class="n">9</td><td>Service worker that POSTs</td><td><span class="chip ok">stopped</span></td></tr>
+            <tr><td class="n">10</td><td>Meta refresh to a confirm page</td><td><span class="chip warn">detected</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">"Stopped" means nothing reached the server. "Detected" means the run stops, but the GET has already gone out. The open-source guard package lists this and its other known gaps alongside its tests, which run in CI on Linux and Windows.</p>
+      <div class="links">
+        <a href="https://github.com/Ivanyifan/usher">Repository</a>
+        <a href="https://github.com/Ivanyifan/usher/blob/main/docs/design-notes.md">Design notes</a>
+        <a href="https://github.com/Ivanyifan/usher/blob/main/submit-guard/README.md#known-gaps">Known gaps</a>
+      </div>
     </div>
-</nav>
-        <div class="container">
-    
-    <div class="hero">
-        <div class="group">
-            <h2 class="large">Yifan Li's Blog</h2>
-        </div>
+  </section>
+
+  <section aria-labelledby="h-exp">
+    <h2 id="h-exp">Experience</h2>
+
+    <div class="entry">
+      <div class="rail">May–Aug 2025</div>
+      <div class="body">
+        <h3>ByteDance (Volcengine)</h3>
+        <div class="role">Software Engineer Intern · Beijing</div>
+        <div class="stack">Java · Redis · Caffeine · Kafka · Spring Cloud Gateway</div>
+        <ul>
+          <li>Built the low-balance grace period for Volcengine's per-token streaming LLM APIs. Cutoff complaints fell 90% and total complaints 70%.</li>
+          <li>Let in-flight streams finish while capping overdraft at one request, using an atomic Redis <code>SET NX</code> in Java. The grace flag has no TTL and is cleared on top-up.</li>
+          <li>Used the platform's existing Caffeine/Redis/Kafka sync across 200+ distributed nodes (300K+ peak QPS); shipped through a Spring Cloud Gateway canary, 30% then 100%.</li>
+          <li>Fixed a per-node flag bug caught in code review before launch; tested concurrent admission; kept the request ID for troubleshooting.</li>
+        </ul>
+      </div>
     </div>
 
-    <h2 class="section-title">Latest Posts</h2>
-    
-
-    <div class="post-list">
-        
-        <article class="post-list-item">
-            <a href="/2020/10/27/Project-Summaryx/">
-                
-                <div class="content">
-                    <div class="title">
-                        Project Summary
-                    </div>
-                    
-                    <div class="excerpt">
-                        
-                    </div>
-                    
-                    <div class="time">
-                        
-                        
-                        
-                        
-                        
-                        
-                        
-                        
-                        
-                        
-                        <span>October</span>
-                        
-                        
-                        
-                        <span>&nbsp;27,&nbsp;</span>
-                        <span>2020</span>
-                    </div>
-                </div>
-            </a>
-        </article>
-        
+    <div class="entry">
+      <div class="rail">May–Aug 2024</div>
+      <div class="body">
+        <h3>State Grid Corporation of China (SGCC)</h3>
+        <div class="role">Software Engineer Intern · Beijing</div>
+        <div class="stack">Java · Spring Boot · Oracle · Elasticsearch · Redisson · Docker · Kubernetes · Jenkins</div>
+        <ul>
+          <li>Implemented Java/Spring Boot REST APIs for EV charging reservations; Oracle <code>FOR UPDATE</code> locks cut peak double bookings from 1.8% to 0%.</li>
+          <li>Built station search in Elasticsearch with radius and <code>geo_shape</code> polygon filters, ranked by distance, availability, price and rating.</li>
+          <li>Made consumers idempotent with Redisson <code>tryLock</code> and optimistic locking; shipped as Docker containers on Kubernetes (Alibaba Cloud ACK) with rolling updates and Jenkins CI/CD.</li>
+          <li>Resynchronized station availability to map-provider APIs with a full resend about every 30 s, so stale or failed updates correct themselves.</li>
+        </ul>
+      </div>
     </div>
+  </section>
 
-    
+  <section aria-labelledby="h-research">
+    <h2 id="h-research">Research</h2>
+    <div class="entry">
+      <div class="rail">May–Aug 2026</div>
+      <div class="body">
+        <h3>CEDAR: a GPU branch-and-bound solver for optimal regression trees</h3>
+        <div class="role">2nd author · Talk accepted, INFORMS 2026; paper under review</div>
+        <div class="stack">CUDA · C++ · NVIDIA Nsight</div>
+        <ul>
+          <li>Co-developed the first GPU-native branch-and-bound solver to certify globally optimal regression trees, which greedy CART can miss.</li>
+          <li>Implemented in-kernel pruning in CUDA/C++ with a bracket lower bound, profiled in Nsight; best-first search runs thousands of subtrees in parallel.</li>
+          <li>On 43 datasets (up to 7.1M samples, one A100), proved optimal depth-3 trees on all 43 in 88 min, against 32 in 2.6 h for the best CPU solver.</li>
+          <li>Solved 36 of 43 at depth 4 with no out-of-memory failures, and ran up to 228× faster than the CPU solver at depth 2 on the largest dataset.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-writing">
+    <h2 id="h-writing">Writing</h2>
+    <div class="posts">
+      <p class="post-empty">The first post is on its way.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-skills">
+    <h2 id="h-skills">Skills</h2>
+    <dl class="skills">
+      <dt>Languages</dt><dd>Java, Python, C/C++, CUDA, SQL, JavaScript, TypeScript</dd>
+      <dt>Backend</dt><dd>REST APIs, Spring Boot/Cloud, FastAPI, Kafka, Redis, Redisson, Caffeine</dd>
+      <dt>Data</dt><dd>Oracle, MySQL, SQLite, Elasticsearch</dd>
+      <dt>Infrastructure</dt><dd>Docker, Kubernetes, Jenkins, GitHub Actions, AWS, Alibaba Cloud (ACK)</dd>
+      <dt>AI tools</dt><dd>Claude Code, Codex, Anthropic Claude API</dd>
+    </dl>
+  </section>
+
+  <footer>Yifan Li · Updated November 2026</footer>
 </div>
-        <footer>
-    <div class="inner">
-        <div class="links">
-            
-            <div class="group">
-                <h4 class="title">Blog</h4>
-                
-                <a href="/" class="item" target="_blank">Blog</a>
-                
-                <a href="/archives" class="item" target="_blank">Archives</a>
-                
-                <a href="/About-Me" class="item" target="_blank">About</a>
-                
-            </div>
-            
-            <div class="group">
-                <h4 class="title">Me</h4>
-                
-                <a href="https://github.com/Ivanyifan?tab=repositories" class="item" target="_blank">GitHub</a>
-                
-            </div>
-            
-        </div>
-        &copy; 2022 Yifan Li<br />
-        Powered by <a href="http://hexo.io/" target="_blank">Hexo</a>
-    </div>
-</footer>
 
-        
-<script src="/js/main.js"></script>
-
-    </body>
+<script>
+(function () {
+  var btn = document.getElementById('copy-email');
+  var email = document.getElementById('email');
+  btn.addEventListener('click', function () {
+    function selectIt() {
+      var r = document.createRange(); r.selectNodeContents(email);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      btn.textContent = 'Selected';
+    }
+    try {
+      navigator.clipboard.writeText(email.textContent).then(function () { btn.textContent = 'Copied'; }, selectIt);
+    } catch (e) { selectIt(); }
+    setTimeout(function () { btn.textContent = 'Copy'; }, 1800);
+  });
+})();
+</script>
+</body>
 </html>
