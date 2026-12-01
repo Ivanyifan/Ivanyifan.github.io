@@ -156,7 +156,7 @@ footer { font-family: var(--mono); font-size: 12.5px; color: var(--muted); borde
   <header>
     <div class="eyebrow">Backend / software engineer · Accurate, explainable AI systems · New grad</div>
     <h1>Yifan Li</h1>
-    <p class="lede">I care about AI that is accurate and can explain itself. When I put a model into a system, I decide what it is allowed to do, make every output trace back to something real, and test it until I can show where it fails. In Usher, my job-application agent, the form-filling model only picks a field and never writes a value, anything in a draft that your evidence doesn't support is flagged and needs your explicit approval, and 6,893 tests check the AI-written code. With trading-reliability-bench I measured the same problem in coding agents: their market-making bots were picked off a median of 27 to 55 times, until one paragraph about how the exchange fails cut that to 0 to 2.</p>
+    <p class="lede">I care about AI that is accurate and can explain itself. When I put a model into a system, I decide what it is allowed to do, make every output trace back to something real, and test it until I can show where it fails. In Usher, my job-application agent, the form-filling model only picks a field and never writes a value, drafts cite your own evidence and flag any claim without support for review, and 6,893 tests check the AI-written code. With trading-reliability-bench I measured the same problem in coding agents: their market-making bots were picked off a median of 27 to 55 times, until one paragraph about how the exchange fails cut that to 0 to 2.</p>
     <p class="lede sub">Before that I built billing logic for streaming LLM APIs at ByteDance, reservation and search services for an EV charging platform, and CUDA kernels for an optimal regression-tree solver. <em>Looking for new-grad backend and SDE roles.</em></p>
     <div class="contact">
       <span class="email"><code id="email">sjjsqj@gmail.com</code><button class="copy" id="copy-email" type="button">Copy</button></span>
@@ -183,7 +183,7 @@ footer { font-family: var(--mono); font-size: 12.5px; color: var(--muted); borde
       <div class="promises">
         <div class="promise"><b>The model classifies; it never writes your values.</b><span>The Claude API, with structured output, works as a least-privilege classifier: it returns profile keys only, the program fills the real values, and the model never sees names, emails or phone numbers.</span></div>
         <div class="promise"><b>The part that acts doesn't decide.</b><span>A Chrome MV3 extension acts on the page; a Python native-messaging host makes the decisions, behind four layers of security guards.</span></div>
-        <div class="promise"><b>Every draft traces back to evidence.</b><span>Each drafted paragraph cites an entry in your evidence base, stored in SQLite with DPAPI envelope encryption. A number or name the evidence doesn't support is flagged with a warning, and goes out only if you approve it.</span></div>
+        <div class="promise"><b>Every draft traces back to evidence.</b><span>Each drafted paragraph cites an entry in your evidence base, stored in SQLite with DPAPI envelope encryption. Any number or name without supporting evidence is flagged for you to review before anything is sent.</span></div>
         <div class="promise"><b>AI-written code is checked, not trusted.</b><span>Code written with Claude Code and Codex is validated by 6,893 pytest tests in CI.</span></div>
       </div>
 
