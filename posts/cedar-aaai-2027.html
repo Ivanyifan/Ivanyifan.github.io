@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CEDAR accepted to AAAI 2027 · Yifan Li</title>
+<meta name="description" content="Our paper CEDAR: CUDA-Enabled Decision-Tree Algorithm for Regression has been accepted to AAAI 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg: #f5f7fa; --ink: #131a2b; --muted: #586179; --rule: #dde2ec; --accent: #2346c4;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: light;
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0f1420; --ink: #e6eaf3; --muted: #9aa4bb; --rule: #283146; --accent: #8fa8ff; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #0f1420; --ink: #e6eaf3; --muted: #9aa4bb; --rule: #283146; --accent: #8fa8ff; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.7; }
+.wrap {
+  max-width: 720px; margin: 0 auto; padding-block: 48px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 22px;
+}
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.back, .meta, footer { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+h1 { font-family: var(--display); font-size: clamp(30px, 5vw, 42px); line-height: 1.12; letter-spacing: -0.015em; margin: 8px 0 0; text-wrap: balance; }
+p { margin: 0; max-width: 66ch; }
+footer { border-top: 1px solid var(--rule); padding-top: 16px; margin-top: 18px; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <a class="back" href="../">← Yifan Li</a>
+  <article style="display:grid;gap:22px">
+    <header>
+      <div class="meta">Dec 2, 2026 · Research</div>
+      <h1>CEDAR accepted to AAAI 2027</h1>
+    </header>
+    <p>Happy to share that our paper "CEDAR: CUDA-Enabled Decision-Tree Algorithm for Regression" has been accepted to AAAI 2027!</p>
+    <p>A huge thank you to Cristóbal Heredia, who led this project, to Pedro Chumpitaz-Flores, and to Prof. Kaixun Hua for the guidance throughout. I learned a lot from working with this team over the summer.</p>
+    <p>CEDAR is a GPU-native branch-and-bound solver that finds provably optimal regression trees on continuous features, so the model stays interpretable and comes with a certificate that no better tree exists. On 43 public datasets (up to 7.1M rows), it proved optimal depth-3 trees on all 43, and cut the median solve time from 174 s to 2.1 s compared with the strongest CPU baseline.</p>
+    <p>Cristóbal also presented this work at INFORMS 2026.</p>
+    <p>If you work on optimization, interpretable ML, or GPU computing, I'd love to hear your thoughts and am always happy to connect!</p>
+  </article>
+  <footer><a href="../">Back to the homepage</a></footer>
+</main>
+</body>
+</html>

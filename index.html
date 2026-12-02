@@ -126,6 +126,11 @@ td.n { font-family: var(--mono); color: var(--muted); width: 2.5em; font-variant
 
 /* writing */
 .posts { display: grid; gap: 12px; }
+.posts { gap: 28px; }
+.post-short { display: grid; gap: 8px; padding-bottom: 24px; border-bottom: 1px solid var(--rule); }
+.post-short h3 a { color: var(--ink); text-decoration: none; }
+.post-short h3 a:hover { color: var(--accent); text-decoration: underline; }
+.post-short p { max-width: 66ch; }
 .post { display: grid; gap: 16px; }
 .post-img { display: block; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; max-width: 100%; }
 .post-img img { display: block; width: 100%; height: auto; }
@@ -278,6 +283,7 @@ footer { font-family: var(--mono); font-size: 12.5px; color: var(--muted); borde
           <li>On 43 datasets (up to 7.1M samples, one A100), proved optimal depth-3 trees on all 43 in 88 min, against 32 in 2.6 h for the best CPU solver.</li>
           <li>Solved 36 of 43 at depth 4 with no out-of-memory failures, and ran up to 228× faster than the CPU solver at depth 2 on the largest dataset.</li>
         </ul>
+        <div class="links"><a href="posts/cedar-aaai-2027.html">AAAI 2027 acceptance note</a></div>
       </div>
     </div>
   </section>
@@ -285,6 +291,11 @@ footer { font-family: var(--mono); font-size: 12.5px; color: var(--muted); borde
   <section aria-labelledby="h-writing">
     <h2 id="h-writing">Writing</h2>
     <div class="posts">
+      <article class="post-short">
+        <div class="stack">Dec 2, 2026 · Research</div>
+        <h3><a href="posts/cedar-aaai-2027.html">CEDAR accepted to AAAI 2027</a></h3>
+        <p>Our paper "CEDAR: CUDA-Enabled Decision-Tree Algorithm for Regression" was accepted to AAAI 2027. Thanks to Cristóbal Heredia, who led the project, Pedro Chumpitaz-Flores, and Prof. Kaixun Hua.</p>
+      </article>
       <article class="post">
         <a class="post-img" href="https://ivanyifan.github.io/trading-reliability-bench/"><img src="trb-header.svg" width="1600" height="640" alt="One simulator episode: a cancel request stalls, the price jumps, and the stale ask is picked off"></a>
         <div class="post-text">
